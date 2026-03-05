@@ -95,22 +95,39 @@ class Config:
             self.VERSIONS_COLLECTION_NAME = ''
 
             # Collection Names
-{% for dictionary in dictionaries -%}
-{{ '            ' -}}
-self.{{ dictionary.name | upper }}_COLLECTION_NAME = ''
-{% endfor %}
+            self.ALERT_COLLECTION_NAME = ''
+            self.ANALYTICS_COLLECTION_NAME = ''
+            self.DEMAND_COLLECTION_NAME = ''
+            self.INTEGRATION_COLLECTION_NAME = ''
+            self.INVENTORY_COLLECTION_NAME = ''
+            self.OPTIMIZATION_COLLECTION_NAME = ''
+            self.ORGANIZATION_COLLECTION_NAME = ''
+            self.PRODUCT_COLLECTION_NAME = ''
+            self.SCENARIO_COLLECTION_NAME = ''
+            self.SHIPMENT_COLLECTION_NAME = ''
+            self.SUPPLIER_COLLECTION_NAME = ''
+            self.WAREHOUSE_COLLECTION_NAME = ''
+
             # Service Port numbers
-{% for domain in architecture.domains -%}
-{% for repo in domain.repos -%}
-{% if repo.type == 'api' -%}
-{{ '            ' -}}
-self.{{ domain.name | upper }}_API_PORT = 0
-{% elif repo.type == 'spa' or repo.type == 'spa_ref' -%}
-{{ '            ' -}}
-self.{{ domain.name | upper }}_SPA_PORT = 0
-{% endif -%}
-{% endfor -%}
-{% endfor %}
+            self.RUNBOOK_API_PORT = 0
+            self.RUNBOOK_SPA_PORT = 0
+            self.SCHEMA_API_PORT = 0
+            self.SCHEMA_SPA_PORT = 0
+            self.COMMON_CODE_API_PORT = 0
+            self.COMMON_CODE_SPA_PORT = 0
+            self.OPERATIONS_API_PORT = 0
+            self.OPERATIONS_SPA_PORT = 0
+            self.PLANNING_API_PORT = 0
+            self.PLANNING_SPA_PORT = 0
+            self.SUPPLIERS_API_PORT = 0
+            self.SUPPLIERS_SPA_PORT = 0
+            self.INVENTORY_API_PORT = 0
+            self.INVENTORY_SPA_PORT = 0
+            self.ANALYTICS_API_PORT = 0
+            self.ANALYTICS_SPA_PORT = 0
+            self.INTEGRATIONS_API_PORT = 0
+            self.INTEGRATIONS_SPA_PORT = 0
+
 
             # Default Values grouped by value type            
             self.config_strings = {
@@ -119,7 +136,7 @@ self.{{ domain.name | upper }}_SPA_PORT = 0
                 "INPUT_FOLDER": "/input",
                 "OUTPUT_FOLDER": "/output",
                 "LOGGING_LEVEL": "INFO", 
-                "MONGO_DB_NAME": "{{info.db_name}}",
+                "MONGO_DB_NAME": "velocity_chain",
                 
                 # JWT Configuration
                 "JWT_ALGORITHM": "HS256",
@@ -131,28 +148,43 @@ self.{{ domain.name | upper }}_SPA_PORT = 0
                 "VERSIONS_COLLECTION_NAME": "CollectionVersions",
                 
                 # Collection Names
-{% for dictionary in dictionaries -%}
-{{ '                ' -}}
-"{{ dictionary.name | upper }}_COLLECTION_NAME": "{{ dictionary.name }}",
-{% endfor -%}                
-{{ '            ' -}}
-}
+                "ALERT_COLLECTION_NAME": "Alert",
+                "ANALYTICS_COLLECTION_NAME": "Analytics",
+                "DEMAND_COLLECTION_NAME": "Demand",
+                "INTEGRATION_COLLECTION_NAME": "Integration",
+                "INVENTORY_COLLECTION_NAME": "Inventory",
+                "OPTIMIZATION_COLLECTION_NAME": "Optimization",
+                "ORGANIZATION_COLLECTION_NAME": "Organization",
+                "PRODUCT_COLLECTION_NAME": "Product",
+                "SCENARIO_COLLECTION_NAME": "Scenario",
+                "SHIPMENT_COLLECTION_NAME": "Shipment",
+                "SUPPLIER_COLLECTION_NAME": "Supplier",
+                "WAREHOUSE_COLLECTION_NAME": "Warehouse",
+            }
             self.config_ints = {
                 # JWT Configuration
                 "JWT_TTL_MINUTES": "480",
 
                 # Service Port numbers 
-{% for domain in architecture.domains -%}
-{% for repo in domain.repos -%}
-{% if repo.type == 'api' -%}
-{{ '                ' -}}
-"{{ domain.name | upper }}_API_PORT": {{ repo.port }},
-{% elif repo.type == 'spa' or repo.type == 'spa_ref' -%}
-{{ '                ' -}}
-"{{ domain.name | upper }}_SPA_PORT": {{ repo.port }},
-{% endif -%}
-{% endfor -%}
-{% endfor %}                
+                "RUNBOOK_API_PORT": 8383,
+                "RUNBOOK_SPA_PORT": 8384,
+                "SCHEMA_API_PORT": 8385,
+                "SCHEMA_SPA_PORT": 8386,
+                "COMMON_CODE_API_PORT": 8387,
+                "COMMON_CODE_SPA_PORT": 8388,
+                "OPERATIONS_API_PORT": 8389,
+                "OPERATIONS_SPA_PORT": 8390,
+                "PLANNING_API_PORT": 8391,
+                "PLANNING_SPA_PORT": 8392,
+                "SUPPLIERS_API_PORT": 8393,
+                "SUPPLIERS_SPA_PORT": 8394,
+                "INVENTORY_API_PORT": 8395,
+                "INVENTORY_SPA_PORT": 8396,
+                "ANALYTICS_API_PORT": 8397,
+                "ANALYTICS_SPA_PORT": 8398,
+                "INTEGRATIONS_API_PORT": 8399,
+                "INTEGRATIONS_SPA_PORT": 8400,
+                
             }
 
             self.config_booleans = {
@@ -393,4 +425,3 @@ self.{{ domain.name | upper }}_SPA_PORT = 0
             
         # logger.log("Config Initializing")
         return Config._instance
-
